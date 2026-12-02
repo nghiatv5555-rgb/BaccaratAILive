@@ -15,7 +15,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
+      # v4: no longer installs the removed legacy 'tools' package.
+      # Only install what AGP 8.12 needs (compileSdk 36, default build-tools 35.0.0).
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;35.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
 
@@ -28,3 +32,4 @@ jobs:
         with:
           name: BaccaratAILive-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
