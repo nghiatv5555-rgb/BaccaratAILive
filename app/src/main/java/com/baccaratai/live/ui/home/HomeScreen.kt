@@ -214,7 +214,16 @@ private fun StatusCard(
 
 private fun grantAction(show: Boolean, onClick: () -> Unit): (@Composable () -> Unit)? {
     if (!show) return null
-    return @Composable {
+    val action: @Composable () -> Unit = {
+    TextButton(onClick = onClick) {
+        Text(
+            "CẤP QUYỀN",
+            color = AppColors.Gold,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+return action
         TextButton(onClick = onClick) { Text("CẤP QUYỀN", color = AppColors.Gold, fontWeight = FontWeight.Bold) }
     }
 }
